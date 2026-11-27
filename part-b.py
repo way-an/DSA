@@ -1,3 +1,15 @@
+''' DSA ASSIGNMENT 1 PART B
+Queue uses a binary min-heap, heapq.
+Sorts the order of tickets via min-heap's innate ascending sort
+Since the queue elements are tuples, the leftmost index of the tuples are taken to sort
+If multiple equal values are found, the next index is taken to compare and so on.
+heappop() pops leftmost index, unlike pop()
+
+简单化
+min-heap 就是说里面的东西是自动 sorted from minimum to maximum 的, 相反就是 max-heap
+tuple 是 constant de array, 纯粹用爽，可以用普通 list/array 来取代
+'''
+
 import heapq
 import itertools
 
@@ -5,7 +17,7 @@ ERR_EMPTY = "WARNING: Queue is empty!\n"
 
 class Queue:
     def __init__(self):
-        # Order as in (Priority, Insertion sequence number, ID, Description) by binary heap design
+        # Order as in (Priority, Insertion sequence number, ID, Description) for min-heap to sort properly
         self.items = []
         self.count = itertools.count()
 
@@ -38,7 +50,7 @@ class Queue:
 def test1():
     queue = Queue()
 
-    # for _ in range(0, 1):
+    # for _ in range(0, 7):
     #     prio = int(input("Ticket priority: "))
     #     desc = input("Ticket description: ")
     #     print("")
