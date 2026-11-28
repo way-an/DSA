@@ -15,25 +15,25 @@ class PriorityQueue:
         self.tasks = []
         self.counter = count()
 
-    def enqueue(self, ticket_id, task, priority):
+    def enqueue(self, task, priority):
         order = next(self.counter)
-        ticket_id = f"T{order+1 :02d}"
+        ticket_id = f"T{order + 1:02d}"
         ticket = Ticket(priority, order, ticket_id, task)
         heapq.heappush(self.tasks, ticket)
 
     def dequeue(self): 
-        if self.is_Empty(): 
+        if self.is_empty(): 
             raise IndexError("Cannot dequeue : Priority queue is empty")
         return heapq.heappop(self.tasks)
         
-    def is_Empty(self):
+    def is_empty(self):
         return self.size() == 0
 
     def size(self): 
         return len(self.tasks) 
 
     def peek(self): 
-        if self.is_Empty(): 
+        if self.is_empty(): 
             raise IndexError("Cannot Peek : Priority queue is empty")
         return self.tasks[0]
 
@@ -44,7 +44,7 @@ def run_test(name, ticket, expected):
         pq.enqueue(*t)
 
     actual = []
-    while not pq.is_Empty(): 
+    while not pq.is_empty(): 
         actual.append(pq.dequeue().ticket_id)
     if actual == expected: 
         status = "Pass"
@@ -70,26 +70,29 @@ def main():
     pq = PriorityQueue()
 
     '''
+    # Q1
     run_test("Test 1: Equal priority",
              [("T01", "Reset lecturer account password", 2), ("T02", "Printer connectivity problem", 2), ("T03", "LMS login failure", 2)],
              ["T01", "T02", "T03"])
     '''
     
 
-    """
-    run_test("Test 2: mixed priorities",
-             [("T01", "Reset lecturer account password", 2),
-              ("T02", "University server outage", 1),
-              ("T03", "Install laboratory software", 3),
-              ("T04", "LMS login failure", 2),
-              ("T05", "Core network switch failure", 1),
-              ("T06", "Request general IT information", 3),
-              ("T07", "Printer connectivity problem", 2)],
-             ["T02", "T05", "T01", "T04", "T07", "T03", "T06"])
-
-    """
-# Test for empty queue
     '''
+    # Q2
+    run_test("Test 2: mixed priorities",
+             [("Reset lecturer account password", 2),
+              ("University server outage", 1),
+              ("Install laboratory software", 3),
+              ("LMS login failure", 2),
+              ("Core network switch failure", 1),
+              ("Request general IT information", 3),
+              ("Printer connectivity problem", 2)],
+             ["T05", "T01", "T04", "T07", "T03", "T06"])
+
+    '''
+
+    '''
+    # Q3.1 Test for empty queue
     try: 
         pq.dequeue()
         print("Test : Fail (no error raised)")
@@ -98,8 +101,9 @@ def main():
     '''
 
     '''
-    pq.enqueue("T01", "Request general IT information", 3 )
-    work = (pq.dequeue().ticket_id == "T01" and pq.is_Empty())
+    # Q3.2
+    pq.enqueue("Request general IT information", 3 )
+    work = (pq.dequeue().ticket_id == "T01" and pq.is_empty())
     print("Test: One ticket remaining ")
     #print(f"Test : single ticket test\n{'PASS' if work else 'FAIL'}")
     if work: 
@@ -108,15 +112,14 @@ def main():
         print("Status: FAIL")
     '''
     
-
-    #Test for remove and add to queue
+    # Q3.3 Test for remove and add to queue
     print("Test: insert after removal")
-    pq.enqueue("T01", "LMS login failure", 2)
-    pq.enqueue("T02", "Printer connectivity problem", 2)
+    pq.enqueue("LMS login failure", 2)
+    pq.enqueue("Printer connectivity problem", 2)
     print(f"Current queue: {pq.size()}")
     pq.dequeue()
-    pq.enqueue("T03", "University server outage", 1)
-    pq.enqueue("T04", "Reset lecturer account password", 2)
+    pq.enqueue("University server outage", 1)
+    pq.enqueue("Reset lecturer account password", 2)
     print(f"Current queue after dequeue then eqnueue: {pq.size()}")
     #order = [pq.dequeue().ticket_id for i in range(pq.size())]
     #print(f"Test : insert after removal\nExpected ['T03', 'T02', 'T04']\n"
