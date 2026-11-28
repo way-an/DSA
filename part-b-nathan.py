@@ -38,13 +38,17 @@ class Queue:
         return heapq.heappop(self.items)
 
     def peek(self):
+        if self.is_empty():
+            return None
         return self.items[0]
-
-    def is_empty(self):
-        return len(self.items) == 0
-
+    
     def size(self):
         return len(self.items)
+    
+    def is_empty(self):
+        return self.size() == 0
+
+
 
 
 def test1():
@@ -143,13 +147,13 @@ if __name__ == "__main__" :
 
 
 
-# 0
-# 0th ticket with highest priority, 1st pop should be this
+# 1
+# 1st ticket with highest priority, 1st pop should be this
 # 4
 # last priority ticket, this should be LAST pop
-# 0        
-# another 0 priority deuplicate, shld be 2nd
-# 1
+# 1      
+# another 1 priority duplicate, shld be 2nd
+# 2
 # middle
 # 3
 # middle 2nd
