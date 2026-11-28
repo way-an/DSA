@@ -51,18 +51,30 @@ def run_test(name, ticket, expected):
     else: 
         status = "Fail"
 
-    print(f"{name}\nInput: {[t[0] + '(P' + str(t[2]) + ')' for t in ticket]}"
-          f"\nExpected : {expected}\nActual: {actual}\nResult   : {status}\n")
+    #print(f"{name}\nInput: {[t[0] + '(P' + str(t[2]) + ')' for t in ticket]}"
+     #     f"\nExpected : {expected}\nActual: {actual}\nResult   : {status}\n")
 
+    stored_ticket = []
+    for t in ticket : 
+        item = t[0] + "(P" + str(t[2]) + ")"
+        stored_ticket.append(item)
+
+    print(name)
+    print("Input: ", stored_ticket)
+    print("Expected: ", expected)
+    print("Actual: ", actual)
+    print("Result: ", status)
 
 
 def main():
     pq = PriorityQueue()
 
-
-    run_test("Test 1: equal priority",
+    '''
+    run_test("Test 1: Equal priority",
              [("T01", "Reset lecturer account password", 2), ("T02", "Printer connectivity problem", 2), ("T03", "LMS login failure", 2)],
              ["T01", "T02", "T03"])
+    '''
+    
 
     """
     run_test("Test 2: mixed priorities",
@@ -84,25 +96,43 @@ def main():
     except IndexError as e: 
         print(f"Test : empty queue -> '{e}' PASS")
     '''
+
     '''
     pq.enqueue("T01", "Request general IT information", 3 )
-    work = pq.dequeue().ticket_id == "T01" and pq.is_Empty()
-    print(f"Test : single ticket test\n{'PASS' if work else 'FAIL'}")
+    work = (pq.dequeue().ticket_id == "T01" and pq.is_Empty())
+    print("Test: One ticket remaining ")
+    #print(f"Test : single ticket test\n{'PASS' if work else 'FAIL'}")
+    if work: 
+        print("Status: PASS")
+    else: 
+        print("Status: FAIL")
     '''
+    
 
     #Test for remove and add to queue
-    '''
+    print("Test: insert after removal")
     pq.enqueue("T01", "LMS login failure", 2)
     pq.enqueue("T02", "Printer connectivity problem", 2)
+    print(f"Current queue: {pq.size()}")
     pq.dequeue()
     pq.enqueue("T03", "University server outage", 1)
     pq.enqueue("T04", "Reset lecturer account password", 2)
+    print(f"Current queue after dequeue then eqnueue: {pq.size()}")
+    #order = [pq.dequeue().ticket_id for i in range(pq.size())]
+    #print(f"Test : insert after removal\nExpected ['T03', 'T02', 'T04']\n"
+         #f"Actual {order}\nStatus: {'PASS' if order == ['T03', 'T02', 'T04'] else 'FAIL'}")
+    order = []
+    for i in range(pq.size()):
+        hold = pq.dequeue().ticket_id
+        order.append(hold)
 
-    order = [pq.dequeue().ticket_id for i in range(pq.size())]
-    print(f"Test : insert after removal\nExpected ['T03', 'T02', 'T04']\n"
-          f"Actual {order}\nStatus: {'PASS' if order == ['T03', 'T02', 'T04'] else 'FAIL'}")
+    print("Expected: ['T03', 'T02', 'T04']")
+    print(f"Actual: {order}")
+    if order == ['T03', 'T02', 'T04']:
+        print("Status: PASS")
+    else: 
+        print("Status: FAIL")
 
-'''
 
 if __name__ == "__main__": 
     main()
