@@ -1,3 +1,16 @@
+''' DSA ASSIGNMENT 1 PART B
+Queue uses a binary min-heap, heapq.
+Sorts the order of tickets via min-heap's innate ascending sort
+Since the queue elements are tuples, the leftmost index of the tuples are taken to sort
+If multiple equal values are found, the next index is taken to compare and so on.
+heappop() pops leftmost index, unlike pop()
+
+简单化
+min-heap 就是说里面的东西是自动 sorted from minimum to maximum 的, 相反就是 max-heap
+tuple 是 constant de array, 纯粹用爽，可以用普通 list/array 来取代
+dataclass 就是一个专门只装 data 的 class
+'''
+
 import heapq
 from itertools import count
 from dataclasses import dataclass, field
@@ -51,9 +64,6 @@ def run_test(name, ticket, expected):
     else: 
         status = "Fail"
 
-    #print(f"{name}\nInput: {[t[0] + '(P' + str(t[2]) + ')' for t in ticket]}"
-     #     f"\nExpected : {expected}\nActual: {actual}\nResult   : {status}\n")
-
     stored_ticket = []
     for t in ticket : 
         item = t[0] + "(P" + str(t[2]) + ")"
@@ -75,7 +85,6 @@ def main():
              [("T01", "Reset lecturer account password", 2), ("T02", "Printer connectivity problem", 2), ("T03", "LMS login failure", 2)],
              ["T01", "T02", "T03"])
     '''
-    
 
     '''
     # Q2
@@ -121,9 +130,6 @@ def main():
     pq.enqueue("University server outage", 1)
     pq.enqueue("Reset lecturer account password", 2)
     print(f"Current queue after dequeue then eqnueue: {pq.size()}")
-    #order = [pq.dequeue().ticket_id for i in range(pq.size())]
-    #print(f"Test : insert after removal\nExpected ['T03', 'T02', 'T04']\n"
-         #f"Actual {order}\nStatus: {'PASS' if order == ['T03', 'T02', 'T04'] else 'FAIL'}")
     order = []
     for i in range(pq.size()):
         hold = pq.dequeue().ticket_id
