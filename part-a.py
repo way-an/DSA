@@ -46,14 +46,6 @@ def main ():
     infix = input("Enter infix expression: ")
     reverse_infix = swap_parentheses(infix[::-1])
 
-    '''
-    for i in range(7):
-        infix = input("Enter infix expression: ")
-        infix_list.append(infix)
-    '''
-        
-    #for infix in infix_list: 
-        #reverse_infix = swap_parentheses(infix[::-1])
     for char in reverse_infix :
 
             if char == " ": 
@@ -80,10 +72,6 @@ def main ():
     print(f"Prefix: {postfix[::-1]}")
     print(f"Stack: {stack}")
 
-        #stack = []
-        #postfix = ""
-   
-        
 
 if __name__ == "__main__" : 
         main()
