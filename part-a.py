@@ -43,13 +43,18 @@ def main ():
     postfix = ""
     operators = "+-*/^"
 
+    infix = input("Enter infix expression: ")
+    reverse_infix = swap_parentheses(infix[::-1])
+
+    '''
     for i in range(7):
         infix = input("Enter infix expression: ")
         infix_list.append(infix)
-
-    for infix in infix_list: 
-        reverse_infix = swap_parentheses(infix[::-1])
-        for char in reverse_infix :
+    '''
+        
+    #for infix in infix_list: 
+        #reverse_infix = swap_parentheses(infix[::-1])
+    for char in reverse_infix :
 
             if char == " ": 
               continue
@@ -69,14 +74,14 @@ def main ():
                         postfix += pop(stack)
                 push(stack, char)
 
-        while isEmpty(stack) == False:
+    while isEmpty(stack) == False:
             postfix += pop(stack)
                  
-        print(f"Prefix: {postfix[::-1]}")
-        print(f"Stack: {stack}")
+    print(f"Prefix: {postfix[::-1]}")
+    print(f"Stack: {stack}")
 
-        stack = []
-        postfix = ""
+        #stack = []
+        #postfix = ""
    
         
 
