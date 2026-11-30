@@ -62,7 +62,7 @@ def main ():
                     postfix += pop(stack)
                 pop(stack)
             elif char in operators: 
-                while isEmpty(stack) == (False and peek(stack) !='(' 
+                while (isEmpty(stack) == False and peek(stack) !='(' 
                                          and precedence(peek(stack)) > precedence(char) 
                                          or precedence(peek(stack)) == precedence(char) 
                                          and (char == '^') == True): 
