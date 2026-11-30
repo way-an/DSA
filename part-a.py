@@ -33,7 +33,6 @@ def swap_parentheses(rev_infix):
             swapped += "("
           else:
             swapped += char
-
      return swapped
              
      
@@ -50,39 +49,29 @@ def main ():
 
     for infix in infix_list: 
         reverse_infix = swap_parentheses(infix[::-1])
-
-    #infix = input("Enter infix expression: ")
-    #reverse_infix = swap_parentheses(infix[::-1])
-    
-
         for char in reverse_infix :
-
-            #print(stack)
 
             if char == " ": 
               continue
-        
             if char.isalnum():
                 postfix += char
-
             elif char == "(": 
                 push(stack, char)
-
             elif char == ")": 
                 while isEmpty(stack) == False and peek(stack) != '(':
                     postfix += pop(stack)
                 pop(stack)
-
             elif char in operators: 
-                while isEmpty(stack) == False and peek(stack) !='(' and precedence(peek(stack)) > precedence(char) or precedence(peek(stack)) == precedence(char) and (char == '^') == True: 
-                    postfix += pop(stack)
+                while isEmpty(stack) == (False and peek(stack) !='(' 
+                                         and precedence(peek(stack)) > precedence(char) 
+                                         or precedence(peek(stack)) == precedence(char) 
+                                         and (char == '^') == True): 
+                        postfix += pop(stack)
                 push(stack, char)
-
 
         while isEmpty(stack) == False:
             postfix += pop(stack)
                  
-             
         print(f"Prefix: {postfix[::-1]}")
         print(f"Stack: {stack}")
 
