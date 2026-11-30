@@ -37,9 +37,9 @@ def reverse(infix):
         else:
             swapped += char 
     return swapped
-             
+            
 
- 
+
 def main(): 
     stack = []
     postfix = ""
@@ -61,22 +61,22 @@ def main():
             pop(stack)
         elif char in operators: 
             while(not is_empty(stack) 
-                  and peek(stack) != '(' 
-                  and (
-                      precedence(peek(stack)) > precedence(char) 
-                      or precedence(peek(stack)) == precedence(char) 
-                      and char == '^'
-                  )
+                and peek(stack) != '(' 
+                and (
+                    precedence(peek(stack)) > precedence(char) 
+                    or precedence(peek(stack)) == precedence(char) 
+                    and char == '^'
+                )
             ): 
                 postfix += pop(stack)
             push(stack, char)
 
     while not is_empty(stack):
         postfix += pop(stack)
-                 
+                
     print(f"Prefix: {postfix[::-1]}")
     print(f"Stack: {stack}")
 
 
 if __name__ == "__main__": 
-    main()
+        main()
