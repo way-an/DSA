@@ -38,7 +38,6 @@ def swap_parentheses(rev_infix):
      
      
 def main (): 
-    infix_list = []
     stack = []
     postfix = ""
     operators = "+-*/^"
@@ -55,18 +54,18 @@ def main ():
             elif char == "(": 
                 push(stack, char)
             elif char == ")": 
-                while isEmpty(stack) == False and peek(stack) != '(':
+                while not isEmpty(stack) and peek(stack) != '(':
                     postfix += pop(stack)
                 pop(stack)
             elif char in operators: 
-                while (isEmpty(stack) == False and peek(stack) !='(' 
+                while (not isEmpty(stack) and peek(stack) !='(' 
                                          and precedence(peek(stack)) > precedence(char) 
                                          or precedence(peek(stack)) == precedence(char) 
-                                         and (char == '^') == True): 
-                        postfix += pop(stack)
+                                         and char == '^'): 
+                    postfix += pop(stack)
                 push(stack, char)
 
-    while isEmpty(stack) == False:
+    while not isEmpty(stack):
             postfix += pop(stack)
                  
     print(f"Prefix: {postfix[::-1]}")
