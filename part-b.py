@@ -1,26 +1,22 @@
 ''' DSA ASSIGNMENT 1 PART B
 Queue uses a binary min-heap, heapq.
 Sorts the order of tickets via min-heap's innate ascending sort
-Since the queue elements are tuples, the leftmost index of the tuples are taken to sort
-If multiple equal values are found, the next index is taken to compare and so on.
+Since the queue elements are attributes of class Ticket,
+the order of attributes used to sort are top to down.
+If multiple equal values are found, the next attribute is taken to compare and so on.
 heappop() pops leftmost index, unlike pop()
-
-简单化
-min-heap 就是说里面的东西是自动 sorted from minimum to maximum 的, 相反就是 max-heap
-tuple 是 constant de array, 纯粹用爽，可以用普通 list/array 来取代
-dataclass 就是一个专门只装 data 的 class
 '''
 
 import heapq
 from itertools import count
 from dataclasses import dataclass, field
 
-@dataclass(order = True) # compare the field in order using ( <, >, ==)
+@dataclass(order = True) # allows direct comparison of the class via <, > and == operators
 class Ticket: 
     priority : int 
     sequence : int
-    ticket_id : str = field(compare=False) # this field no need to compare
-    task : str = field(compare=False)
+    ticket_id : str = field(compare=False) # not compared for ticket order
+    task : str = field(compare=False)      # not compared for ticket order
 
 
 class PriorityQueue: 
@@ -29,8 +25,8 @@ class PriorityQueue:
         self.counter = count()
 
     def enqueue(self, task, priority):
-        order = next(self.counter) # automate sequence 
-        ticket_id = f"T{order + 1:02d}" # create ticket id using the sequence
+        order = next(self.counter) # increment the counter
+        ticket_id = f"T{order + 1:02d}" # 1:02d creates 0 prefix for single digit nums ie T01, T02... T10, T11
         ticket = Ticket(priority, order, ticket_id, task)
         heapq.heappush(self.tasks, ticket)
 

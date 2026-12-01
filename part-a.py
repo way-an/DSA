@@ -1,3 +1,16 @@
+''' DSA ASSIGNMENT 1 PART A
+Stack uses a dynamic-lengthed list
+To convert infix to prefix:
+1. Reverse the infix and reorient the parentheses correctly
+2. append all variables and numbers directly to output while storing operators in stack
+3. push '(' to stack as boundary btwn separate expressions since '(' is the reverse of ')', ie closing parenthesis
+4. pop operators of higher or highest precedence than the current index within the expression to output when found
+5. leave lower precedence operators in stack until an even lower one is found or 
+   the beginning of the expression is reached
+6. repeat until all expressions are covered and loop ends
+7. Reverse output again to obtain the final correct prefix equation
+'''
+
 def is_empty(stack):
     return len(stack) == 0
 
@@ -16,7 +29,7 @@ def pop(stack):
         return None
     return stack.pop()
 
-def precedence(operator):
+def check_precedence(operator):
     if operator == '+' or operator == '-':
         return 1
     elif operator == '*' or operator == '/':
@@ -37,6 +50,16 @@ def reverse(infix):
         else:
             swapped += char 
     return swapped
+
+# BOOL FUNCTIONS
+def not_at_boundary_or_empty(stack):
+    # whereby '(' is the boundary
+    return peek(stack) != '(' and not is_empty(stack)   
+
+def precedence_is_higher_or_highest(stack, char):   
+    # as in stack precedence versus char
+    return (check_precedence(peek(stack)) > check_precedence(char) 
+            or (check_precedence(peek(stack)) == check_precedence(char) and char == '^'))
             
 
 
@@ -49,32 +72,25 @@ def main():
     reversed_infix = reverse(infix)
 
     for char in reversed_infix:
-        if char == " ": 
+        if char == " ":  # skip whitespaces
             continue
-        if char.isalnum():  #isalnum is used to check for aplhabets or numerical 
-            postfix += char
+        if char.isalnum():  # as in isal(phabet)num(ber)
+            postfix += char # directly append to output
         elif char == "(": 
-            push(stack, char)
+            push(stack, char)  # push to stack as boundary
         elif char == ")": 
-            while not is_empty(stack) and peek(stack) != '(':
-                postfix += pop(stack)
-            pop(stack)
+            while not_at_boundary_or_empty(stack):
+                postfix += pop(stack)   # pops stack into output until hit '(' or end of stack
+            pop(stack)  # pop the residual '('
         elif char in operators: 
-            while(not is_empty(stack) 
-                and peek(stack) != '(' 
-                and (
-                    precedence(peek(stack)) > precedence(char) 
-                    or precedence(peek(stack)) == precedence(char) 
-                    and char == '^'
-                )
-            ): 
-                postfix += pop(stack)
-            push(stack, char)
+            while not_at_boundary_or_empty(stack) and precedence_is_higher_or_highest(stack, char): 
+                postfix += pop(stack)   # pop the operator of higher or highest ('^) precedence into output
+            push(stack, char)   # push the operator to stack to pop later
 
     while not is_empty(stack):
         postfix += pop(stack)
                 
-    print(f"Prefix: {postfix[::-1]}")   #reverse the whole string back 
+    print(f"Prefix: {postfix[::-1]}")   # reverse the whole string back into the final correct order
     print(f"Stack: {stack}")
 
 
