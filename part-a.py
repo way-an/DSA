@@ -64,7 +64,7 @@ def validate_expression(infix, operators):
     if not infix.strip():
         raise ValueError("Error : Expression cannot be empty !")
 
-    paren_count = 0        # Count unclosed bracket, '(' +1 and ')'-1
+    paren_count = 0        # Count unclosed bracket, '(' +1 and ')' -1
     expect_operand = True  # True = need a number/variable, False = operator
     prev_type = None       # Last item
     i = 0
@@ -128,7 +128,6 @@ def main():
 
         try:
             infix = input("Enter infix expression: ")
-
             validate_expression(infix, operators)
 
             reversed_infix = reverse(infix)
@@ -143,19 +142,13 @@ def main():
                 elif char == ")": 
                     while not_at_boundary_or_empty(stack):
                         postfix += pop(stack)   # pops stack into output until hit '(' or end of stack
-                    if is_empty(stack):
-                        raise ValueError("Error : Mismatched parentheses !")
                     pop(stack)  # pop the residual '('
                 elif char in operators: 
                     while not_at_boundary_or_empty(stack) and precedence_is_higher_or_highest(stack, char): 
                         postfix += pop(stack)   # pop the operator of higher or highest ('^') precedence into output
                     push(stack, char)   # push the operator to stack to pop later
-                else: 
-                    raise ValueError(f"Error : Invalid character '{char}' in expression !")
 
             while not is_empty(stack):
-                if peek(stack) == "(":
-                    raise ValueError("Error : Mismatched parentheses !")
                 postfix += pop(stack)
                         
             print(f"Prefix: {postfix[::-1]}")   # reverse the whole string back into the final correct order
@@ -163,8 +156,7 @@ def main():
         except KeyboardInterrupt:               # Exit when Ctrl+C is pressed
             print("\nProgram exited.")
             break
-
-        except ValueError as e:                 # Print error
+        except ValueError as e:                 # Print validation error
             print(e)
 
 
