@@ -102,7 +102,7 @@ def main():
         except KeyboardInterrupt:               # Exit when Ctrl+C is pressed
             print("\nProgram exited.")
             break
-        except (ValueError, IndexError) as e:   # Print error only
+        except (ValueError, IndexError) as e:   # Print error
             print(e)
 
 
