@@ -84,7 +84,7 @@ def main():
             pop(stack)  # pop the residual '('
         elif char in operators: 
             while not_at_boundary_or_empty(stack) and precedence_is_higher_or_highest(stack, char): 
-                postfix += pop(stack)   # pop the operator of higher or highest ('^) precedence into output
+                postfix += pop(stack)   # pop the operator of higher or highest ('^') precedence into output
             push(stack, char)   # push the operator to stack to pop later
 
     while not is_empty(stack):
