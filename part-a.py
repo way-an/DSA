@@ -25,8 +25,7 @@ def push(stack, item):
 
 def pop(stack):
     if is_empty(stack):
-        print("Error : Stack is empty !")
-        return None
+        raise ValueError("Error : Stack is empty !")
     return stack.pop()
 
 def check_precedence(operator):
@@ -60,41 +59,52 @@ def precedence_is_higher_or_highest(stack, char):
     # as in stack precedence versus char
     return (check_precedence(peek(stack)) > check_precedence(char) 
             or (check_precedence(peek(stack)) == check_precedence(char) and char == '^'))
-            
 
 
 def main(): 
-    stack = []
-    postfix = ""
     operators = "+-*/^"
+    print("Press Ctrl+C to exit")
 
-    infix = input("Enter infix expression: ")
-    reversed_infix = reverse(infix)
+    while True:
+        stack = []    
+        postfix = ""   
 
-    for char in reversed_infix:
-        if char == " ":  # skip whitespaces
-            continue
-        if char.isalnum():  # as in isal(phabet)num(ber)
-            postfix += char # directly append to output
-        elif char == "(": 
-            push(stack, char)  # push to stack as boundary
-        elif char == ")": 
-            while not_at_boundary_or_empty(stack):
-                postfix += pop(stack)   # pops stack into output until hit '(' or end of stack
-            pop(stack)  # pop the residual '('
-        elif char in operators: 
-            while not_at_boundary_or_empty(stack) and precedence_is_higher_or_highest(stack, char): 
-                postfix += pop(stack)   # pop the operator of higher or highest ('^') precedence into output
-            push(stack, char)   # push the operator to stack to pop later
-        else : 
-            raise IndexError("Infix Expression Entered is invalid !") # Show a error message about the expression entered by user is invalid
+        try:
+            infix = input("Enter infix expression: ")
+            reversed_infix = reverse(infix)
 
-    while not is_empty(stack):
-        postfix += pop(stack)
-                
-    print(f"Prefix: {postfix[::-1]}")   # reverse the whole string back into the final correct order
-    print(f"Stack: {stack}")
+            for char in reversed_infix:
+                if char == " ":  # skip whitespaces
+                    continue
+                if char.isalnum():  # as in isal(phabet)num(ber)
+                    postfix += char # directly append to output
+                elif char == "(": 
+                    push(stack, char)  # push to stack as boundary
+                elif char == ")": 
+                    while not_at_boundary_or_empty(stack):
+                        postfix += pop(stack)   # pops stack into output until hit '(' or end of stack
+                    pop(stack)  # pop the residual '('
+                elif char in operators: 
+                    while not_at_boundary_or_empty(stack) and precedence_is_higher_or_highest(stack, char): 
+                        postfix += pop(stack)   # pop the operator of higher or highest ('^') precedence into output
+                    push(stack, char)   # push the operator to stack to pop later
+                else: 
+                    raise IndexError("Infix Expression Entered is invalid !") # Show a error message about the expression entered by user is invalid
+
+            while not is_empty(stack):
+                top = pop(stack)
+                if top == "(":
+                    raise ValueError("Error : Mismatched parentheses !")
+                postfix += top
+                        
+            print(f"Prefix: {postfix[::-1]}")   # reverse the whole string back into the final correct order
+            print(f"Stack: {stack}")
+        except KeyboardInterrupt:               # Exit when Ctrl+C is pressed
+            print("\nProgram exited.")
+            break
+        except (ValueError, IndexError) as e:   # Print error only
+            print(e)
 
 
 if __name__ == "__main__": 
-        main()
+    main()
