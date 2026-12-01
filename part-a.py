@@ -51,7 +51,7 @@ def main():
     for char in reversed_infix:
         if char == " ": 
             continue
-        if char.isalnum():
+        if char.isalnum():  #isalnum is used to check for aplhabets or numerical 
             postfix += char
         elif char == "(": 
             push(stack, char)
@@ -74,7 +74,7 @@ def main():
     while not is_empty(stack):
         postfix += pop(stack)
                 
-    print(f"Prefix: {postfix[::-1]}")
+    print(f"Prefix: {postfix[::-1]}")   #reverse the whole string back 
     print(f"Stack: {stack}")
 
 
