@@ -86,6 +86,8 @@ def main():
             while not_at_boundary_or_empty(stack) and precedence_is_higher_or_highest(stack, char): 
                 postfix += pop(stack)   # pop the operator of higher or highest ('^') precedence into output
             push(stack, char)   # push the operator to stack to pop later
+        else : 
+            raise IndexError("Infix Expression Entered is invalid !") # Show a warning message about the expression entered by user is invalid
 
     while not is_empty(stack):
         postfix += pop(stack)
