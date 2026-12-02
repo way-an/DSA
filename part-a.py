@@ -62,11 +62,11 @@ def precedence_is_higher_or_highest(stack, char):
 
 def validate_expression(infix, operators):
     if not infix.strip():
-        raise ValueError("Error : Expression cannot be empty !")
+        raise ValueError("Error: Input cannot be empty")
 
-    paren_count = 0        # Count unclosed bracket, '(' +1 and ')' -1
+    paren_count = 0        # To check for unclosed bracket, '(' +1 and ')' -1
     expect_operand = True  # True = need a number/variable, False = operator
-    prev_type = None       # Last item
+    prev_type = None       # Previous item
     i = 0
 
     while i < len(infix):
@@ -76,7 +76,7 @@ def validate_expression(infix, operators):
             continue
         elif char.isalnum():
             if not expect_operand:
-                raise ValueError(f"Error : Malformed expression - missing operator before '{char}' !")
+                raise ValueError(f"Error: missing operator before '{char}'")
             while i < len(infix) and infix[i].isalnum():
                 i += 1
             expect_operand = False
@@ -84,42 +84,42 @@ def validate_expression(infix, operators):
             continue
         elif char == "(":
             if not expect_operand:
-                raise ValueError("Error : Malformed expression - missing operator before '(' !")
+                raise ValueError("Error: missing operator before '('")
             paren_count += 1
             expect_operand = True
             prev_type = "("
         elif char == ")":
             if paren_count == 0:
-                raise ValueError("Error : Mismatched parentheses - extra closing ')' !")
+                raise ValueError("Error: extra ')'")
             if prev_type == "(":
-                raise ValueError("Error : Malformed expression - empty parentheses '()' !")
+                raise ValueError("Error: empty '()'")
             if expect_operand:
-                raise ValueError("Error : Malformed expression - missing operand before ')' !")
+                raise ValueError("Error: missing operand before ')'")
             paren_count -= 1
             expect_operand = False
             prev_type = ")"
         elif char in operators:
             if expect_operand:
                 if prev_type is None:
-                    raise ValueError(f"Error : Malformed expression - cannot start with operator '{char}' !")
+                    raise ValueError(f"Error: cannot start with operator '{char}'")
                 elif prev_type == "(":
-                    raise ValueError(f"Error : Malformed expression - operator '{char}' cannot follow '(' !")
+                    raise ValueError(f"Error: operator '{char}' cannot follow '('")
                 else:
-                    raise ValueError(f"Error : Malformed expression - consecutive operators before '{char}' !")
+                    raise ValueError(f"Error: consecutive operators before '{char}'")
             expect_operand = True
             prev_type = "operator"
         else:
-            raise ValueError(f"Error : Invalid character '{char}' in expression !")
+            raise ValueError(f"Error: Invalid character '{char}'")
         i += 1
 
     if paren_count > 0:
-        raise ValueError("Error : Mismatched parentheses - unclosed '(' !")
+        raise ValueError("Error: unclosed '('")
     if expect_operand:
-        raise ValueError("Error : Malformed expression - cannot end with an operator !")
+        raise ValueError("Error: cannot end with an operator")
 
 
 def main(): 
-    operators = "+-*/^"
+    OPERATORS = "+-*/^"
     print("Press Ctrl+C to exit")
 
     while True:
@@ -128,7 +128,7 @@ def main():
 
         try:
             infix = input("Enter infix expression: ")
-            validate_expression(infix, operators)
+            validate_expression(infix, OPERATORS)
 
             reversed_infix = reverse(infix)
 
@@ -143,7 +143,7 @@ def main():
                     while not_at_boundary_or_empty(stack):
                         postfix += pop(stack)   # pops stack into output until hit '(' or end of stack
                     pop(stack)  # pop the residual '('
-                elif char in operators: 
+                elif char in OPERATORS: 
                     while not_at_boundary_or_empty(stack) and precedence_is_higher_or_highest(stack, char): 
                         postfix += pop(stack)   # pop the operator of higher or highest ('^') precedence into output
                     push(stack, char)   # push the operator to stack to pop later
