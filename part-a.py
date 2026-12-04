@@ -1,14 +1,15 @@
 ''' DSA ASSIGNMENT 1 PART A
-Stack uses a dynamic-lengthed list
+Stack uses a dynamic-length list
 To convert infix to prefix:
-1. Reverse the infix and reorient the parentheses correctly
-2. append all variables and numbers directly to output while storing operators in stack
-3. push '(' to stack as boundary btwn separate expressions since '(' is the reverse of ')', ie closing parenthesis
-4. pop operators of higher or highest precedence than the current index within the expression to output when found
-5. leave lower precedence operators in stack until an even lower one is found or 
+1. Tokenise the infix expression into operands, operators, and parentheses
+2. Reverse the token list and reorient the parentheses correctly
+3. Append all variables and numbers directly to output while storing operators in stack
+4. Push '(' to stack as boundary between separate expressions since '(' is the reverse of ')', i.e., closing parenthesis
+5. Pop operators of higher or highest precedence than the current token to output when found
+6. Leave lower precedence operators in stack until an even lower one is found or 
    the beginning of the expression is reached
-6. repeat until all expressions are covered and loop ends
-7. Reverse output again to obtain the final correct prefix equation
+7. Repeat until all tokens are covered and loop ends
+8. Reverse output again and join with spaces to obtain the final correct prefix equation
 '''
 
 def is_empty(stack):
@@ -38,16 +39,33 @@ def check_precedence(operator):
     else: 
         return 0
 
-def reverse(infix):
-    reversed_infix = infix[::-1]    # reverses the whole string
-    swapped = ""
-    for char in reversed_infix: 
-        if char == "(": 
-            swapped += ")"
-        elif char == ")":
-            swapped += "("
+def tokenize(infix):
+    tokens = []
+    i = 0
+    while i < len(infix):
+        if infix[i] == " ":
+            i += 1
+        elif infix[i].isalnum():
+            operand = ""
+            while i < len(infix) and infix[i].isalnum():
+                operand += infix[i]
+                i += 1
+            tokens.append(operand)
         else:
-            swapped += char 
+            tokens.append(infix[i])
+            i += 1
+    return tokens
+
+def reverse(tokens):
+    reversed_tokens = tokens[::-1]    # reverses the token list
+    swapped = []
+    for token in reversed_tokens: 
+        if token == "(": 
+            swapped.append(")")
+        elif token == ")":
+            swapped.append("(")
+        else:
+            swapped.append(token)
     return swapped
 
 # BOOL FUNCTIONS
@@ -55,10 +73,10 @@ def not_at_boundary_or_empty(stack):
     # whereby '(' is the boundary
     return peek(stack) != '(' and not is_empty(stack)   
 
-def precedence_is_higher_or_highest(stack, char):   
-    # as in stack precedence versus char
-    return (check_precedence(peek(stack)) > check_precedence(char) 
-            or (check_precedence(peek(stack)) == check_precedence(char) and char == '^'))
+def precedence_is_higher_or_highest(stack, token):   
+    # as in stack precedence versus token
+    return (check_precedence(peek(stack)) > check_precedence(token) 
+            or (check_precedence(peek(stack)) == check_precedence(token) and token == '^'))
 
 def validate_expression(infix, operators):
     if not infix.strip():
@@ -124,34 +142,33 @@ def main():
 
     while True:
         stack = []    
-        postfix = ""   
+        postfix = []   
 
         try:
             infix = input("Enter infix expression: ")
             validate_expression(infix, OPERATORS)
 
-            reversed_infix = reverse(infix)
+            tokens = tokenize(infix)
+            reversed_tokens = reverse(tokens)
 
-            for char in reversed_infix:
-                if char == " ":  # skip whitespaces
-                    continue
-                if char.isalnum():  # as in isal(phabet)num(ber)
-                    postfix += char # directly append to output
-                elif char == "(": 
-                    push(stack, char)  # push to stack as boundary
-                elif char == ")": 
+            for token in reversed_tokens:
+                if token.isalnum():  # multi-digit numbers and identifiers stay intact
+                    postfix.append(token)
+                elif token == "(": 
+                    push(stack, token)  # push to stack as boundary
+                elif token == ")": 
                     while not_at_boundary_or_empty(stack):
-                        postfix += pop(stack)   # pops stack into output until hit '(' or end of stack
+                        postfix.append(pop(stack))   # pops stack into output until hit '(' or end of stack
                     pop(stack)  # pop the residual '('
-                elif char in OPERATORS: 
-                    while not_at_boundary_or_empty(stack) and precedence_is_higher_or_highest(stack, char): 
-                        postfix += pop(stack)   # pop the operator of higher or highest ('^') precedence into output
-                    push(stack, char)   # push the operator to stack to pop later
+                elif token in OPERATORS: 
+                    while not_at_boundary_or_empty(stack) and precedence_is_higher_or_highest(stack, token): 
+                        postfix.append(pop(stack))   # pop the operator of higher or highest ('^') precedence into output
+                    push(stack, token)   # push the operator to stack to pop later
 
             while not is_empty(stack):
-                postfix += pop(stack)
+                postfix.append(pop(stack))
                         
-            print(f"Prefix: {postfix[::-1]}")   # reverse the whole string back into the final correct order
+            print(f"Prefix: {' '.join(postfix[::-1])}")   # reverse tokens and join with spaces
             print(f"Stack: {stack}")
         except KeyboardInterrupt:               # Exit when Ctrl+C is pressed
             print("\nProgram exited.")
