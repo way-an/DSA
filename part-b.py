@@ -129,7 +129,7 @@ def main():
     pq.dequeue()
     pq.enqueue("University server outage", 1)
     pq.enqueue("Reset lecturer account password", 2)
-    print(f"Current queue after dequeue then eqnueue: {pq.size()}")
+    print(f"Current queue after dequeue then enqueue: {pq.size()}")
     order = []
     for i in range(pq.size()):
         hold = pq.dequeue().ticket_id
